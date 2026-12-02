@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קיבלנו אבחון, ומה עכשיו?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, warm, steady – a friend who has walked this road, not a clinic
+   IDEA: a walking path with four stepping stones – each chapter is a stop on the way
+   PICTURE: layered hills with a winding path, two figures (parent + child) walking together
+   COLOUR and TYPE: deep teal ground, soft apricot support, sun-yellow accent; Rubik + Assistant
+   LAYOUT: hero scene, sticky chapter strip with progress, chapters as calm bands with cards, accordions, toggles */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#0f1f22);--ink:light-dark(#1d2b2e,#eef3f1);--mute:light-dark(#55676a,#a9bbbb);
+--teal:light-dark(#1f5f63,#7cc3c3);--teal-d:#163f43;--apr:light-dark(#f6d9c4,#3b2a22);--apr-i:light-dark(#8a4a24,#f3c3a2);
+--sun:#f3c64a;--on:light-dark(#ffffff,#0f1f22);--card:light-dark(#ffffff,#16292d);--line:light-dark(#e4e0d8,#25393d);--soft:light-dark(#eef5f3,#132a2d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Assistant,sans-serif;line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800}
+h3{font-size:21px;font-weight:700}
+p{margin:0 0 14px}
+.wrap{max-width:1100px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,18px)}
+b,strong{font-weight:700}
+mark{background:linear-gradient(transparent 55%,color-mix(in srgb,var(--sun) 65%,transparent) 55%);color:inherit;padding:0 2px}
+
+/* hero */
+.hero{background:var(--teal-d);color:#f4f8f6;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,58px);font-weight:800;line-height:1.05}
+.hero .sub{font-size:20px;color:#cfe3df;margin:14px 0 26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;background:var(--sun);color:#1d2b2e;font:700 17px Rubik,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.scene{width:100%;aspect-ratio:1.25;display:block}
+.walk{animation:walk 6s ease-in-out infinite alternate}
+@keyframes walk{to{transform:translate(-14px,6px)}}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .scroll{overflow-x:auto;scrollbar-width:none;display:flex;gap:6px;padding:8px max(5vw,14px);max-width:1200px;margin:0 auto}
+.nav a{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:999px;color:var(--ink);text-decoration:none;font:600 15px Rubik,sans-serif}
+.nav a .n{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--teal);font-size:13px}
+.nav a.on{background:var(--teal);color:var(--on)}.nav a.on .n{background:var(--sun);color:#1d2b2e}
+.prog{height:3px;background:var(--sun);transform-origin:right;transform:scaleX(0)}
+
+/* story */
+.story{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.who{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.av{width:64px;height:64px;flex:none}
+.who small{display:block;color:var(--mute);font-size:15px}
+.quote{background:var(--apr);color:var(--ink);border-radius:28px 28px 28px 6px;padding:28px 30px;position:relative}
+.quote p{font:500 clamp(20px,2.4vw,25px)/1.45 Rubik,sans-serif;margin:0 0 12px}
+.quote cite{font-style:normal;color:var(--apr-i);font-weight:700;font-size:15px}
+.quote svg{position:absolute;top:-18px;right:24px}
+.more{margin-top:8px}
+details.more>summary{cursor:pointer;color:var(--teal);font-weight:700;list-style:none;min-height:44px;display:flex;align-items:center}
+details.more>summary::before{content:"+";display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid currentColor;margin-left:8px;font-size:16px;line-height:1}
+details.more[open]>summary::before{content:"–"}
+
+/* toc */
+.toc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.toc a{display:block;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;color:inherit;text-decoration:none;transition:transform .2s}
+.toc a:hover{transform:translateY(-3px)}
+.toc .stone{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--teal);color:var(--on);font:800 18px Rubik;margin-bottom:10px}
+.toc b{display:block;font-family:Rubik;font-size:17px;line-height:1.25;margin-bottom:6px}
+.toc span{font-size:14.5px;color:var(--mute);line-height:1.45;display:block}
+
+/* chapter */
+.ch{border-top:1px solid var(--line)}
+.ch:nth-of-type(even){background:var(--soft)}
+.chead{display:flex;gap:18px;align-items:center;margin-bottom:26px}
+.chead .stone{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--teal);color:var(--on);font:800 24px Rubik;box-shadow:0 6px 0 color-mix(in srgb,var(--teal) 45%,transparent)}
+.lead{font-size:19px;max-width:760px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.card h3{margin-bottom:10px}
+.big{font:800 clamp(24px,3.2vw,34px)/1.2 Rubik,sans-serif;color:var(--teal);margin:28px 0;text-wrap:balance}
+.note{border-radius:22px;padding:22px 24px;display:flex;gap:16px;align-items:flex-start;margin:22px 0}
+.note svg{flex:none}
+.note h3{font-size:18px;margin-bottom:6px}
+.note p:last-child{margin:0}
+.note.me{background:var(--apr)}
+.note.me h3{color:var(--apr-i)}
+.note.tip{background:var(--card);border:2px dashed var(--teal)}
+
+/* accordion */
+.acc{display:grid;gap:12px}
+.acc details{background:var(--card);border:1px solid var(--line);border-radius:18px}
+.acc summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:18px 22px;min-height:56px;font:700 18px/1.35 Rubik,sans-serif}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;transition:transform .25s;font-style:normal;color:var(--teal)}
+.acc details[open] summary i{transform:rotate(45deg)}
+.acc .body{padding:0 22px 20px}
+
+/* reframe */
+.reframe{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:stretch;margin:8px 0 6px}
+.rf{border-radius:22px;padding:22px;font:600 19px/1.4 Rubik,sans-serif;display:flex;flex-direction:column;justify-content:center}
+.rf small{font:600 14px Assistant;display:block;margin-bottom:6px;opacity:.8}
+.rf.old{background:var(--card);border:1px solid var(--line);color:var(--mute);text-decoration-thickness:2px}
+.rf.new{background:var(--teal);color:var(--on)}
+.arrow{display:grid;place-items:center;color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{background:var(--soft);border-radius:999px;padding:4px 14px;font-size:15px;font-weight:600;color:var(--teal)}
+.ch:nth-of-type(even) .chips span{background:var(--card)}
+
+/* moments: illustrated pauses in the hero's language */
+.moment{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;margin:34px 0}
+.moment svg{width:100%;height:auto;display:block;border-radius:26px}
+.moment .big{margin:0 0 10px}
+.moment p.sub2{color:var(--mute);font-size:18px;margin:0}
+.drift{animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(-46px);opacity:.25}}
+.rise{animation:rise 7s ease-in-out infinite alternate}
+@keyframes rise{from{transform:translateY(10px)}}
+/* examples */
+.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
+.ex div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;gap:14px;align-items:center;font:600 17px/1.4 Rubik,sans-serif}
+.ex svg{flex:none}
+.ex+p{margin-top:16px}
+/* static steps */
+.step{cursor:default}
+.step .num{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--teal);font:800 16px Rubik}
+.ch:nth-of-type(even) .step .num{background:var(--apr);color:var(--apr-i)}
+/* bubbles */
+.bubbles{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 4px}
+.bub{background:var(--apr);color:var(--apr-i);font:700 17px Rubik;padding:12px 18px;border-radius:20px 20px 4px 20px}
+
+/* steps / checklist */
+.steps{display:grid;gap:12px;counter-reset:s}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;cursor:pointer}
+.step input{flex:none;width:26px;height:26px;margin:2px 0 0;accent-color:var(--teal);cursor:pointer}
+.step b{display:block;font:700 18px Rubik;margin-bottom:2px}
+.step.done{opacity:.6}.step.done b{text-decoration:line-through}
+.cnt{font-weight:700;color:var(--teal);margin:10px 0 0}
+
+/* rights tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.tabs button{min-height:44px;padding:8px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15.5px Rubik;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.panel h3{margin-bottom:12px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 18px}
+.fact{background:var(--soft);border-radius:16px;padding:14px 16px}
+.fact b{display:block;font:800 clamp(22px,2.6vw,28px) Rubik;color:var(--teal);white-space:nowrap}
+.fact span{font-size:14.5px;color:var(--mute);line-height:1.4;display:block}
+.docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;padding:0;margin:8px 0 14px;list-style:none}
+.docs li{display:flex;gap:10px;align-items:flex-start}
+.docs li::before{content:"";flex:none;width:18px;height:18px;margin-top:5px;border-radius:5px;border:2px solid var(--teal)}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.vs>div{border-radius:18px;padding:18px;background:var(--soft)}
+.vs h4{margin:0 0 6px;font:700 18px Rubik;color:var(--teal)}
+
+/* frameworks */
+.ages{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.ages button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 15.5px Rubik;cursor:pointer}
+.ages button[aria-pressed=true]{border-color:var(--teal);background:var(--teal);color:var(--on)}
+.fw{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.fwc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.fwc[hidden]{display:none}
+.fwc h3{font-size:19px}
+.fwc .age{font-size:14.5px;color:var(--mute);line-height:1.45}
+.fwc .pro,.fwc .con{border-radius:12px;padding:10px 12px;font-size:15.5px;line-height:1.5}
+.fwc .pro{background:var(--soft)}.fwc .con{background:var(--apr)}
+.fwc .pro b,.fwc .con b{display:block;font:700 13.5px Rubik;margin-bottom:2px}
+.fwc .pro b{color:var(--teal)}.fwc .con b{color:var(--apr-i)}
+
+/* breathe */
+.breathe{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center;background:var(--teal-d);color:#eef6f3;border-radius:28px;padding:28px;margin:26px 0}
+.breathe h3{color:var(--sun);margin-bottom:8px}
+.orb{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fbe39a,var(--sun) 60%,#d9a62a);animation:br 8s ease-in-out infinite;display:grid;place-items:center;color:#1d2b2e;font:700 14px Rubik}
+@keyframes br{0%,100%{transform:scale(.78)}50%{transform:scale(1)}}
+
+/* closing */
+.close{background:var(--teal-d);color:#eef6f3}
+.close h2{color:#fff}
+.close .grid2{align-items:center}
+.offer{background:#fff;color:#1d2b2e;border-radius:26px;padding:28px}
+.price{font:800 48px Rubik;color:var(--teal-d);line-height:1}
+.price small{font-size:18px;font-weight:600;color:#55676a}
+.offer ul{padding-inline-start:20px;margin:12px 0 18px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn.wa{background:#1f7a4d;color:#fff;font-size:16.5px}
+.btn.tel{background:transparent;color:var(--teal-d);border:2px solid var(--teal-d)}
+.btn.tel .phone{font-size:18px}
+.phone{font:700 24px Rubik;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{padding:20px max(5vw,18px);font-size:14px;color:var(--mute);text-align:center}
+
+@media(max-width:900px){.toc{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){.nav{position:sticky}}
+@media(max-width:700px){
+ .hero .wrap,.story,.grid2,.vs,.docs{grid-template-columns:minmax(0,1fr)}
+ .hero .wrap>svg{order:-1;max-height:300px}
+ .moment,.ex{grid-template-columns:minmax(0,1fr)}
+ .reframe{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(-90deg)}
+ .breathe{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+}
+@media(max-width:600px){.nav{position:static}body{font-size:16.5px}}
+@media(max-width:460px){.toc,.facts{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="par" overflow="visible"><rect x="-13" y="-76" width="26" height="62" rx="13"/><circle cy="-92" r="15"/><rect x="-9" y="-16" width="7" height="16" rx="3"/><rect x="2" y="-16" width="7" height="16" rx="3"/></symbol>
+ <symbol id="kid" overflow="visible"><rect x="-10" y="-48" width="20" height="38" rx="10"/><circle cy="-60" r="11"/><rect x="-7" y="-12" width="6" height="12" rx="3"/><rect x="2" y="-12" width="6" height="12" rx="3"/></symbol>
+ <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a6f72"/><stop offset="1" stop-color="#163f43"/></linearGradient>
+ <radialGradient id="sun2"><stop offset="0" stop-color="#fbe39a"/><stop offset="1" stop-color="#f3c64a"/></radialGradient>
+</defs></svg>
+
+<header class="hero band">
+ <div class="wrap">
+  <div>
+   <h1>קיבלנו אבחון, ומה עכשיו?</h1>
+   <p class="sub">מדריך מעשי ורגשי להורים לילדים על הרצף האוטיסטי</p>
+   <a class="btn" href="#start">מתחילים את הדרך
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+  <svg class="scene" viewBox="0 0 500 400" role="img" aria-label="איור: הורה וילד הולכים יחד בשביל מתפתל בין גבעות, עם ארבע אבני דרך">
+   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a6f72"/><stop offset="1" stop-color="#163f43"/></linearGradient>
+    <radialGradient id="sunG"><stop offset="0" stop-color="#fbe39a"/><stop offset="1" stop-color="#f3c64a"/></radialGradient>
+   </defs>
+   <rect width="500" height="400" rx="34" fill="url(#sky)"/>
+   <circle cx="380" cy="96" r="70" fill="#f3c64a" opacity=".16"/>
+   <circle cx="380" cy="96" r="42" fill="url(#sunG)"/>
+   <path d="M0 230 Q120 160 240 210 T500 190 V400 H0Z" fill="#2f7c78"/>
+   <path d="M0 280 Q150 220 290 262 T500 250 V400 H0Z" fill="#3b9188"/>
+   <path d="M0 330 Q170 290 330 318 T500 312 V400 H0Z" fill="#f6d9c4" opacity=".92"/>
+   <path d="M420 228 C360 250 300 238 260 262 C210 292 280 316 210 338 C150 356 110 372 60 400" fill="none" stroke="#fbfaf7" stroke-width="18" stroke-linecap="round" opacity=".85"/>
+   <g fill="#163f43" font-family="Rubik" font-weight="800" font-size="14" text-anchor="middle">
+    <circle cx="412" cy="231" r="13" fill="#f3c64a"/><text x="412" y="236">1</text>
+    <circle cx="268" cy="258" r="13" fill="#f3c64a"/><text x="268" y="263">2</text>
+    <circle cx="232" cy="330" r="13" fill="#f3c64a"/><text x="232" y="335">3</text>
+    <circle cx="106" cy="378" r="13" fill="#f3c64a"/><text x="106" y="383">4</text>
+   </g>
+   <g class="walk">
+    <ellipse cx="168" cy="352" rx="44" ry="7" fill="#163f43" opacity=".25"/>
+    <rect x="140" y="278" width="26" height="62" rx="13" fill="#163f43"/>
+    <circle cx="153" cy="262" r="15" fill="#163f43"/>
+    <rect x="144" y="338" width="7" height="16" rx="3" fill="#163f43"/><rect x="155" y="338" width="7" height="16" rx="3" fill="#163f43"/>
+    <path d="M166 300 Q178 312 188 312" fill="none" stroke="#163f43" stroke-width="7" stroke-linecap="round"/>
+    <rect x="182" y="304" width="20" height="38" rx="10" fill="#f3c64a"/>
+    <circle cx="192" cy="292" r="11" fill="#f3c64a"/>
+    <rect x="185" y="340" width="6" height="12" rx="3" fill="#f3c64a"/><rect x="194" y="340" width="6" height="12" rx="3" fill="#f3c64a"/>
+   </g>
+   <g fill="#fbfaf7" opacity=".55"><circle cx="90" cy="80" r="2"/><circle cx="160" cy="50" r="1.6"/><circle cx="240" cy="96" r="1.8"/><circle cx="60" cy="140" r="1.4"/></g>
+  </svg>
+ </div>
+</header>
+
+<nav class="nav" aria-label="פרקי המדריך">
+ <div class="scroll">
+  <a href="#start"><span class="n">♥</span>קצת עליי</a>
+  <a href="#ch1"><span class="n">1</span>מה עובר עלינו</a>
+  <a href="#ch2"><span class="n">2</span>הילד שלי נשאר הילד שלי</a>
+  <a href="#ch3"><span class="n">3</span>משפחה וסביבה</a>
+  <a href="#ch4"><span class="n">4</span>איך ממשיכים מכאן</a>
+ </div>
+ <div class="prog" id="prog"></div>
+</nav>
+
+<main>
+<section class="band" id="start">
+ <div class="wrap story">
+  <div>
+   <div class="who">
+    <svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="var(--apr)"/><circle cx="32" cy="26" r="11" fill="var(--teal)"/><path d="M12 56c3-12 12-17 20-17s17 5 20 17" fill="var(--teal)"/></svg>
+    <div><h3>קצת עליי</h3><small>המדריך הזה נכתב בעקבות הסיפור האישי שלי, מתוך החוויה שלי כשקיבלתי את האבחון ומה שהיה חסר לי בהתחלה</small></div>
+   </div>
+   <p>אני נטלי, אמא לשלושה, ביניהם <mark>בני בן ה־8 שאובחן על הרצף האוטיסטי בגיל 3</mark>. כמו הרבה הורים, דמיינתי הורות מסוימת, והמציאות לימדה אותי שכל ילד מביא איתו עולם שלם משלו.</p>
+   <details class="more">
+    <summary>לסיפור המלא</summary>
+    <p>אצל הבן שלי החל מגיל שנה זיהיתי שקיים עיכוב התפתחותי. הוא לא דיבר ולא הראה סימנים ללכת, ואז בעצם התחיל טיפולים אצל קלינאית ופיזיותרפיה. הקלינאית הייתה כל כך מקצועית שברגע שהשפה התחילה להתפתח ישר זיהתה את הקושי בתקשורת, ואחרי שכבר קיבלנו שיבוץ לגן עירייה היא התעקשה שנאבחן שוב כדי להיות בטוחה שהוא יקבל את המענה שזקוק לו. כמובן שלא ציינה שמדובר באוטיזם, אבל הבנתי שיש משהו נוסף שרוצה לבחון. גם אם עלתה בי המחשבה, לא באמת הסכמתי לקבל ורציתי להאמין שמדובר בעיכוב קל שניתן לגשר עליו.</p>
+    <p>כששמעתי לראשונה מהרופאה ההתפתחותית שייתכן שמדובר באוטיזם, הגעתי לבד והרגשתי שהקרקע נשמטת. את המשך התהליך עברתי יחד עם בעלי, ו<strong>למדתי כמה חשוב לא לעבור את זה לבד ולתת לעצמנו זמן לעכל</strong>. מיהרתי להיכנס למצב של "עשייה" והדחקתי את הרגש, עד שפתחתי את אתר ביטוח לאומי וראיתי את המילים "100% נכות".</p>
+   </details>
+   <p style="margin-top:14px">יצרתי את המדריך הזה כדי לרכז עבורכם במקום אחד את כל מה שהייתי צריכה לדעת בהתחלה: <strong>זכויות, מסגרות והתמודדות רגשית ומשפחתית</strong>, כדי לחסוך לכם חוסר ודאות ולעזור לכם לגלות יחד איתו את הדרך שמתאימה לו ולכם.</p>
+  </div>
+  <figure class="quote" style="margin:0">
+   <svg width="44" height="36" viewBox="0 0 44 36" aria-hidden="true"><path d="M0 36V20C0 8 6 1 18 0v8c-6 1-9 5-9 11h9v17zm26 0V20c0-12 6-19 18-20v8c-6 1-9 5-9 11h9v17z" fill="var(--teal)"/></svg>
+   <p>"נטלי, הילד שלך הוא אותו ילד שהיה גם לפני האבחון. פשוט עכשיו יש שם לקשיים שראית, ויהיה לך קל יותר לעזור לו."</p>
+   <cite>מי שעזרה לי הייתה חברה, אמא לילד על הרצף, שאמרה לי משפט שמלווה אותי עד היום</cite>
+  </figure>
+ </div>
+ <div class="wrap">
+  <h3 style="margin-top:44px">מה תמצאו במדריך</h3>
+  <div class="toc">
+   <a href="#ch1"><span class="stone">1</span><b>מעבר לאבחנה: מה עובר עלינו כהורים?</b><span>מקום לרגשות, חוסר ודאות ומציאת המקום שלנו</span></a>
+   <a href="#ch2"><span class="stone">2</span><b>הילד שלי נשאר הילד שלי</b><span>הבנת הילד, ראיית חוזקות והיכרות מחודשת דרך הצרכים שלו</span></a>
+   <a href="#ch3"><span class="stone">3</span><b>האבחון בתוך המשפחה ומול הסביבה</b><span>שיתוף הקרובים, פערי גישות והתמודדות עם עצות</span></a>
+   <a href="#ch4"><span class="stone">4</span><b>קיבלנו אבחון: איך ממשיכים מכאן?</b><span>פנייה לגורמים, זכויות וביטוח לאומי, מסגרות חינוכיות וחילוקי דעות</span></a>
+  </div>
+ </div>
+</section>
+
+<!-- 1 -->
+<section class="band ch" id="ch1">
+ <div class="wrap">
+  <div class="chead"><span class="stone">1</span><h2>מעבר לאבחנה: מה עובר עלינו כהורים?</h2></div>
+  <p class="lead">קבלת האבחון מציפה סערת רגשות: אצל חלק עולה תחושת הקלה שיש סוף סוף הסבר לקשיים, ואצל אחרים עולים פחד, עצב, אשמה או בלבול.</p>
+  <div class="chips" style="margin:6px 0 22px"><span>הקלה</span><span>פחד</span><span>עצב</span><span>אשמה</span><span>בלבול</span></div>
+  <div class="card">
+   <p><strong>מותר להרגיש הכול</strong> בלי לשפוט את עצמכם ובלי לנסות להיות חזקים עבור כולם. שתפו בן או בת זוג, אדם קרוב או איש מקצוע, ואל תשכחו בתוך כל הבירורים <mark>להמשיך להיות פשוט ההורים שלו: לשחק, לצחוק וליהנות יחד.</mark></p>
+  </div>
+  <div class="note me">
+   <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--card)"/><path d="M12 22c0-6 4-10 8-10s8 4 8 10-4 7-8 7-8-1-8-7z" fill="var(--apr-i)" opacity=".85"/></svg>
+   <div><h3>המחשבה שהציפה אותי באותו רגע</h3>
+   <p>באותו רגע הכול הציף אותי בבת אחת והרגשתי: איך יכול להיות שהילד שלי מוגדר עם 100% נכות? מה הקשר בין הילד שלי לנכות?</p></div>
+  </div>
+  <div class="acc">
+   <details open><summary>איך מתמודדים עם חוסר הוודאות והמחשבות על העתיד?<i>+</i></summary>
+    <div class="body"><p>המחשבות נוטות לרוץ שנים קדימה ("איך יסתדר בבית הספר? יהיו לו חברים?"). הדרך להרגיע את הדאגה היא <strong>להחזיר את המבט לכאן ועכשיו</strong>. במקום לנסות לפתור את העתיד מראש, שאלו: מה הילד שלנו צריך כרגע? איזה מענה יקל עליו בתקופה הזו?</p>
+    <p>לילד שלכם עוד יש המון יכולות לפתח ולהפתיע אתכם.</p></div></details>
+   <details><summary>איך מוצאים את המקום שלנו כהורים במציאות חדשה?<i>+</i></summary>
+    <div class="body"><p>לכולנו יש תמונה שדמיינו לגבי ההורות שלנו, ומותר להתגעגע לציפיות שהיו לנו לפני קבלת האבחון. עם הזמן, הפוקוס עובר ממה שהילד עדיין לא עושה <strong>למי שהוא באמת, מה משמח אותו ומהן החוזקות שלו</strong>. תגלו עולם שלם שבו לומדים להתרגש מהצלחות שנראות לאחרים קטנות, אבל עבורכם הן משמעותיות מאוד.</p></div></details>
+  </div>
+  <div class="moment">
+  <svg viewBox="0 0 800 300" role="img" aria-label="איור: ענן גשם מתרחק, שמש מבצבצת, והורה וילד עומדים יחד ומביטים קדימה">
+   <rect width="800" height="300" fill="url(#sky2)"/>
+   <g class="rise"><circle cx="590" cy="120" r="78" fill="#f3c64a" opacity=".15"/><circle cx="590" cy="120" r="46" fill="url(#sun2)"/></g>
+   <g class="drift" fill="#a9cfca" opacity=".6"><circle cx="190" cy="80" r="30"/><circle cx="228" cy="70" r="38"/><circle cx="268" cy="86" r="26"/><rect x="160" y="82" width="130" height="28" rx="14"/>
+    <g stroke="#a9cfca" stroke-width="4" stroke-linecap="round"><path d="M190 122l-6 16M222 124l-6 16M254 122l-6 16"/></g></g>
+   <path d="M0 200 Q200 150 400 185 T800 170 V300 H0Z" fill="#2f7c78"/>
+   <path d="M0 238 Q250 200 500 226 T800 218 V300 H0Z" fill="#3b9188"/>
+   <path d="M0 274 Q300 250 800 266 V300 H0Z" fill="#f6d9c4" opacity=".92"/>
+   <ellipse cx="470" cy="272" rx="52" ry="7" fill="#163f43" opacity=".22"/>
+   <use href="#par" x="455" y="270" fill="#163f43"/>
+   <path d="M468 220 Q480 232 490 232" fill="none" stroke="#163f43" stroke-width="7" stroke-linecap="round"/>
+   <use href="#kid" x="496" y="270" fill="#f3c64a"/>
+   <path d="M504 226 L522 196" stroke="#f3c64a" stroke-width="6" stroke-linecap="round"/>
+  </svg>
+  <div><p class="big">האבחון הוא נקודת פתיחה, לא נבואה.</p><p class="sub2">לילד שלכם עוד יש המון יכולות לפתח ולהפתיע אתכם.</p></div>
+ </div>
+ </div>
+</section>
+
+<!-- 2 -->
+<section class="band ch" id="ch2">
+ <div class="wrap">
+  <div class="chead"><span class="stone">2</span><h2>הילד שלי נשאר הילד שלי</h2></div>
+  <div class="grid2">
+   <div class="card"><h3>מה האבחון עוזר לנו להבין על הילד שלנו?</h3>
+    <p>האבחון הוא כלי שעוזר להבין איך הילד חווה את העולם, מעבד מידע ומתמודד עם שינויים ומצבים חברתיים.</p>
+    <p style="margin:0">הוא מסביר שהתנהגויות שנראו בעבר כ"עקשנות" או "חוסר שיתוף פעולה", נובעות פעמים רבות מקושי שהילד לא יודע לבטא במילים:</p>
+    <div class="chips"><span>קושי תקשורתי</span><span>קושי רגשי</span><span>קושי חושי</span></div>
+   </div>
+   <div class="card"><h3>איך רואים את החוזקות, הרצונות והצרכים לצד הקשיים?</h3>
+    <p>קל ליפול למלכודת של התמקדות בקשיים בלבד ולראות את הילד רק דרך משקפי האבחנה. שימו לב גם:</p>
+    <div class="chips" style="margin:0 0 14px"><span>למה שמסקרן אותו</span><span>למה שמרגיע אותו</span><span>לאופן שבו הוא מביע רצון (גם ללא מילים)</span></div>
+    <p style="margin:0"><mark>זכרו שלא תמיד הילד צריך להתאים את עצמו לסביבה.</mark> לפעמים תפקידנו להתאים את הסביבה אליו, למשל להפחית רעש ועומס במקום לדרוש ממנו "להתרגל".</p>
+   </div>
+  </div>
+  <h3 style="margin:36px 0 14px">איך להכיר את הילד מחדש דרך ההבנה של הצרכים שלו?</h3>
+  <div class="reframe">
+   <div class="rf old"><small>במקום לשאול</small>"למה הוא מתנהג כך?"</div>
+   <div class="arrow"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+   <div class="rf new"><small>נסו לשאול</small>"מה הוא חווה כרגע ומה הוא צריך ממני?"</div>
+  </div>
+  <p style="margin:22px 0 12px">שינוי נקודת המבט הזה, כמו:</p>
+  <div class="ex">
+   <div><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="9" width="28" height="25" rx="5" fill="none" stroke="var(--teal)" stroke-width="3"/><path d="M6 16h28M14 5v8M26 5v8" stroke="var(--teal)" stroke-width="3" stroke-linecap="round"/><path d="M15 25l4 4 7-8" fill="none" stroke="#f3c64a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>הכנה מראש לשינויים</div>
+   <div><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 5h18M11 35h18M13 5c0 9 14 9 14 15s-14 6-14 15M27 5c0 9-14 9-14 15s14 6 14 15" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linecap="round"/><path d="M15 33c2-4 8-4 10 0z" fill="#f3c64a"/></svg>מתן זמן נוסף לעיבוד</div>
+   <div><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="var(--teal)" stroke-width="3"/><rect x="14" y="13" width="4" height="14" rx="2" fill="#f3c64a"/><rect x="22" y="13" width="4" height="14" rx="2" fill="#f3c64a"/></svg>הפסקה מעומס חושי</div>
+  </div>
+  <p>משנה את הדינמיקה בבית <mark>ומעמיק את הקשר והביטחון של הילד בכם.</mark></p>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="band ch" id="ch3">
+ <div class="wrap">
+  <div class="chead"><span class="stone">3</span><h2>האבחון בתוך המשפחה ומול הסביבה</h2></div>
+  <div class="note tip">
+   <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="var(--teal)" stroke-width="3"/><path d="M20 11v11M20 27v2" stroke="var(--teal)" stroke-width="3.4" stroke-linecap="round"/></svg>
+   <div><h3>לפני שמשתפים החוצה</h3>
+   <p>לפני הכול, חשוב שתהיו קשובים לעצמכם ולבן או בת הזוג שלכם. אם אתם מרגישים שזה יותר מדי, חשוב לשתף את בן הזוג בתחושות שלכם, ולתאם מה מרגיש לכם נוח לשתף ומה פחות, כדי שאף אחד לא ירגיש לא בנוח עם המידע שמשתפים את הסביבה.</p></div>
+  </div>
+  <div class="acc">
+   <details open><summary>איך מספרים למשפחה המורחבת ולסביבה הקרובה?<i>+</i></summary>
+    <div class="body"><p><strong>אין חובה לספר לכולם מיד, ואין דרך אחת נכונה.</strong> בחרו את הקצב שלכם והתחילו באנשים הקרובים שמהם תקבלו הקשבה ותמיכה. הסבירו בפשטות מה האבחון אומר ואיך הם יכולים לעזור. מותר לכם להציב גבולות ולא להיכנס להסברים ארוכים כשלא נוח לכם.</p></div></details>
+   <details><summary>מה עושים כשיש פערים בגישות בין ההורים או בתוך המשפחה?<i>+</i></summary>
+    <div class="body"><p>סבים, סבתות ובני משפחה עלולים להתקשות לקבל את האבחון, להקל מדי או לצפות מהילד "להתנהג רגיל". פתחו שיח רגוע והסבירו שההתנהגות נובעת מקושי אמיתי ולא מפינוק. בזוגיות שאפו לגבש קו משותף, ומול המשפחה המורחבת זכרו: <mark>אתם ההורים, אתם מכירים את הילד מקרוב, ומותר לכם לבקש שיכבדו את ההחלטות שלכם.</mark></p></div></details>
+   <details><summary>איך מתמודדים עם תגובות, עצות ודעות של אחרים?<i>+</i></summary>
+    <div class="body"><p>מרגע שמשתפים את הסביבה באבחון, לא פעם מגיעות גם התגובות. חלק מהאנשים יביעו תמיכה והבנה, אחרים ינסו לעודד, ויש מי שימהרו לתת עצות, להציע טיפולים ששמעו עליהם או לספר על ילד שהם מכירים שנמצא על הרצף. לרוב העצות מגיעות ממקום טוב, אבל יש גם אמירות שעלולות להכאיב, כמו:</p>
+    <div class="bubbles"><span class="bub">"זה יעבור לו"</span><span class="bub">"לא רואים עליו"</span><span class="bub">"אתם פשוט צריכים להיות יותר תקיפים"</span></div>
+    <p style="margin-top:16px">חשוב לזכור שאתם <strong>לא חייבים</strong> לקבל כל עצה, להסביר את הבחירות שלכם או להיכנס לוויכוח עם כל מי שמביע דעה. אתם יכולים להקשיב, לקחת את מה שנראה לכם מתאים ולהשאיר בצד את מה שלא נכון עבורכם, או פשוט לומר שאתם בודקים את האפשרויות ומתמקדים כרגע במה שמתאים לילד שלכם.</p>
+    <p>לפעמים כדאי גם להגיד לסביבה מה אתם באמת צריכים: לא תמיד פתרונות או עצות, אלא <strong>שמישהו פשוט יקשיב, יבין ולא ימהר לשפוט</strong>. אתם אלה שחיים איתו ומכירים את הרגעים הקלים והמורכבים שלו, ומותר לכם לבחור אילו עצות לקחת ועם מי להתייעץ.</p></div></details>
+  </div>
+  <div class="moment">
+  <svg viewBox="0 0 800 300" role="img" aria-label="איור: הורה מחזיק מטריה מעל הילד, ובועות דיבור קטנות נעצרות לפניה">
+   <rect width="800" height="300" fill="url(#sky2)"/>
+   <circle cx="660" cy="70" r="30" fill="url(#sun2)" opacity=".9"/>
+   <g fill="#fbfaf7" opacity=".5"><rect x="120" y="70" width="70" height="38" rx="16"/><path d="M140 106l-6 14 18-12z"/><rect x="80" y="150" width="56" height="32" rx="14"/><path d="M122 180l8 12 2-14z"/><rect x="200" y="125" width="48" height="28" rx="12"/><path d="M212 151l-4 12 14-10z"/></g>
+   <g fill="#fbfaf7" opacity=".28"><rect x="610" y="140" width="52" height="30" rx="13"/><rect x="560" y="100" width="40" height="24" rx="11"/></g>
+   <path d="M0 200 Q200 150 400 185 T800 170 V300 H0Z" fill="#2f7c78"/>
+   <path d="M0 238 Q250 200 500 226 T800 218 V300 H0Z" fill="#3b9188"/>
+   <path d="M0 274 Q300 250 800 266 V300 H0Z" fill="#f6d9c4" opacity=".92"/>
+   <ellipse cx="410" cy="274" rx="56" ry="7" fill="#163f43" opacity=".22"/>
+   <path d="M300 140 Q400 36 500 140 Q475 128 450 140 Q425 128 400 140 Q375 128 350 140 Q325 128 300 140Z" fill="#f3c64a"/>
+   <path d="M400 62 v-10" stroke="#f3c64a" stroke-width="5" stroke-linecap="round"/>
+   <path d="M400 140 V214" stroke="#163f43" stroke-width="4"/>
+   <use href="#par" x="388" y="272" fill="#163f43"/>
+   <use href="#kid" x="430" y="272" fill="#f6d9c4"/>
+   <path d="M400 222 Q414 232 422 232" fill="none" stroke="#163f43" stroke-width="7" stroke-linecap="round"/>
+  </svg>
+  <div><p class="big">מותר לכם לבחור אילו עצות לקחת ועם מי להתייעץ.</p><p class="sub2">אתם אלה שחיים איתו ומכירים את הרגעים הקלים והמורכבים שלו.</p></div>
+ </div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="band ch" id="ch4">
+ <div class="wrap">
+  <div class="chead"><span class="stone">4</span><h2>קיבלנו אבחון: איך ממשיכים מכאן?</h2></div>
+
+  <div class="breathe">
+   <div class="orb" aria-hidden="true">נשימה</div>
+   <div><h3>עוצרים רגע לנשום</h3>
+   <p style="margin:0">רגע קבלת האבחון יכול להיות רגע מאוד מטלטל. אני ממליצה מאוד לקחת לכם רגע לעבד עם עצמכם את האבחון, להבין מול עצמכם מה אתם מרגישים עכשיו ורק אז לעבור לשלב ה־DOING, כי לפעמים אנחנו פועלים באוטומט בלי רגע לתת מקום לרגש, ויש פה בשורה שצריך להרגיש אותה ולעכל אותה.</p></div>
+  </div>
+
+  <h3>למי פונים ומה חשוב לברר?</h3>
+  <p>הצעד הראשון הוא הסדרת ההכרה מול הגופים הרשמיים כדי לפתוח דלת למענים טיפוליים וכלכליים:</p>
+  <div class="steps" id="steps">
+   <div class="step"><span class="num">1</span><span><b>המכון להתפתחות הילד / קופת החולים</b>מעדכנים באבחון להרחבת סל הטיפולים הפרא־רפואיים (קלינאות תקשורת, ריפוי בעיסוק וטיפול רגשי).</span></div>
+   <div class="step"><span class="num">2</span><span><b>המוסד לביטוח לאומי</b>הגשת תביעה לגמלת ילד נכה.</span></div>
+   <div class="step"><span class="num">3</span><span><b>הרשות המקומית (רווחה וחינוך)</b>רישום לקבלת שירותים בקהילה והיערכות לוועדת זכאות ואפיון לקראת המסגרת החינוכית.</span></div>
+  </div>
+
+  <h3 style="margin-top:40px">אילו זכויות, שירותים ומענים כדאי להכיר?</h3>
+  <div class="tabs" role="tablist" id="tabs">
+   <button role="tab" aria-selected="true" aria-controls="t1" id="b1">גמלת ילד נכה</button>
+   <button role="tab" aria-selected="false" aria-controls="t2" id="b2">הגשת התביעה</button>
+   <button role="tab" aria-selected="false" aria-controls="t3" id="b3">קצבה מוגדלת</button>
+   <button role="tab" aria-selected="false" aria-controls="t4" id="b4">תעודת נכה ותג חניה</button>
+  </div>
+  <div class="panel" role="tabpanel" id="t1" aria-labelledby="b1">
+   <h3>גמלת ילד נכה (ביטוח לאומי)</h3>
+   <div class="facts">
+    <div class="fact"><b>3,820 ₪</b><span>קצבה חודשית בשיעור 100%, נכון לשנת 2026</span></div>
+    <div class="fact"><b>91 ימים – 18</b><span>מיועדת לילדים מגיל 91 ימים ועד גיל 18 ו־3 חודשים</span></div>
+    <div class="fact"><b>עד 12 חודשים</b><span>אפשרות לבחינת תשלום רטרואקטיבי אחורה</span></div>
+   </div>
+   <div class="vs">
+    <div><h4>אבחון לפני גיל 3</h4><p style="margin:0">מקנה זכאות עד גיל 10 (אז נדרש מסמך עדכני).</p></div>
+    <div><h4>אבחון לאחר גיל 3</h4><p style="margin:0">מקנה זכאות עד גיל 18 ו־3 חודשים.</p></div>
+   </div>
+  </div>
+  <div class="panel" role="tabpanel" id="t2" aria-labelledby="b2" hidden>
+   <h3>הגשת התביעה והמסמכים הנדרשים</h3>
+   <p>התביעה מוגשת באתר ביטוח לאומי, בצירוף:</p>
+   <ul class="docs">
+    <li>טופס תביעה</li><li>אבחון רפואי ופסיכולוגי מוסמכים</li><li>דוח כלי אבחון (כגון ADOS או ADI)</li><li>מסמכים רפואיים ותפקודיים מהשנה האחרונה</li><li>אישור לימודים (מעל גיל 3)</li>
+   </ul>
+   <p><mark>מסמכים מקיפים מאפשרים לרוב אישור ללא זימון הילד לוועדה.</mark> אם תזומנו, ניתן לקבל הכנה חינמית במרכזי "יד מכוונת".</p>
+  </div>
+  <div class="panel" role="tabpanel" id="t3" aria-labelledby="b3" hidden>
+   <h3>קצבה מוגדלת (תלות בזולת)</h3>
+   <p>ילד מעל גיל 3 הזקוק לעזרה רבה בפעולות יומיומיות ביחס לבני גילו, עשוי להיות זכאי לתוספת קצבה.</p>
+   <div class="chips"><span>הלבשה</span><span>אכילה</span><span>רחצה</span><span>היגיינה</span><span>ניידות בבית</span></div>
+  </div>
+  <div class="panel" role="tabpanel" id="t4" aria-labelledby="b4" hidden>
+   <h3>תעודת נכה לעומת תג חניה לנכה</h3>
+   <div class="vs">
+    <div><h4>תעודת נכה</h4><p style="margin:0">מונפקת מביטוח לאומי ומקנה הטבות כגון פטור מתור, פטור מתשלום למלווה (מעל גיל 8, בהתאם לסימון), והנחות בתחבורה ציבורית, ארנונה, חשמל, מים וקופת חולים (מומלץ לבדוק מול כל גוף בנפרד).</p></div>
+    <div><h4>תג חניה לנכה</h4><p style="margin:0"><strong>אינו ניתן אוטומטית.</strong> יש להגיש בקשה נפרדת למשרד התחבורה ולהוכיח צורך רפואי של הילד לחניה נגישה קרובה למקום אליו מגיעים.</p></div>
+   </div>
+  </div>
+
+  <h3 style="margin-top:44px">מסגרת רגילה או מסגרת מותאמת: איך בוחנים מה מתאים?</h3>
+  <details class="more">
+   <summary>למה הבחירה הזו מרגישה כל כך כבדה</summary>
+   <p>בעבור חלק מההורים, הבחירה בחינוך המיוחד הופכת את האבחנה למוחשית ונוכחת יותר. עד עכשיו אולי הייתה זו אבחנה במסמך, שיחה עם איש מקצוע או משהו שאתם עדיין מנסים לעכל ולהבין. אבל עכשיו צריך לצאת איתה החוצה. לספר למשפחה ולסביבה, לרשום את הילד למסגרת מיוחדת ולהתמודד עם שאלות ותגובות. משהו שהיה עד עכשיו פרטי הופך לגלוי.</p>
+   <p>יש חשש שאם יהיה במסגרת מיוחדת הסביבה תראה קודם כל את הקשיים שלו ופחות את מי שהוא באמת, ואולי המסגרת תשפיע על איך שהילד רואה את עצמו והאם המסגרת תיתן לו מספיק מקום לממש את היכולות שלו. ומנגד, הבחירה במסגרת רגילה גם היא לא תמיד פשוטה, כי לצד התקווה לגדול ולהתפתח לצד בני גילו יש את החשש שהוא לא באמת ימצא את מקומו, ירגיש שונה או ייאלץ להשקיע כל כך הרבה מאמץ בניסיון להשתלב עד שהמחיר הרגשי יהיה גבוה מדי.</p>
+  </details>
+  <div class="moment">
+  <svg viewBox="0 0 800 300" role="img" aria-label="איור: השביל מתפצל לשני כיוונים, ובקצה כל אחד בית קטן ומואר. הורה וילד עומדים בצומת">
+   <rect width="800" height="300" fill="url(#sky2)"/>
+   <circle cx="400" cy="70" r="34" fill="url(#sun2)"/>
+   <path d="M0 200 Q200 150 400 185 T800 170 V300 H0Z" fill="#2f7c78"/>
+   <path d="M0 238 Q250 200 500 226 T800 218 V300 H0Z" fill="#3b9188"/>
+   <path d="M0 274 Q300 250 800 266 V300 H0Z" fill="#f6d9c4" opacity=".92"/>
+   <path d="M400 300 C400 270 400 250 400 236 C390 210 300 200 220 168 M400 236 C412 208 500 196 590 160" fill="none" stroke="#fbfaf7" stroke-width="14" stroke-linecap="round" opacity=".85"/>
+   <g><rect x="184" y="136" width="52" height="38" rx="4" fill="#f6d9c4"/><path d="M176 140 L210 112 L244 140Z" fill="#163f43"/><rect x="202" y="150" width="14" height="14" rx="2" fill="#f3c64a"/></g>
+   <g><rect x="568" y="120" width="60" height="44" rx="4" fill="#f6d9c4"/><path d="M560 124 L598 92 L636 124Z" fill="#163f43"/><rect x="580" y="134" width="14" height="14" rx="2" fill="#f3c64a"/><rect x="602" y="134" width="14" height="14" rx="2" fill="#f3c64a"/></g>
+   <ellipse cx="400" cy="282" rx="50" ry="7" fill="#163f43" opacity=".22"/>
+   <use href="#par" x="384" y="280" fill="#163f43"/>
+   <path d="M396 230 Q408 240 416 240" fill="none" stroke="#163f43" stroke-width="7" stroke-linecap="round"/>
+   <use href="#kid" x="422" y="280" fill="#f3c64a"/>
+  </svg>
+  <div><p class="big">אין מסגרת אחת שמתאימה לכל הילדים.</p><p class="sub2">המטרה היא לבחור את המקום שבו הילד <strong>ירגיש בטוח, שייך ומובן, ויוכל להתקדם בקצב שלו</strong>.</p></div>
+ </div>
+  <p>סננו לפי הגיל של הילד שלכם:</p>
+  <div class="ages" id="ages">
+   <button aria-pressed="true" data-a="all">כל הגילאים</button><button aria-pressed="false" data-a="0">0–3</button><button aria-pressed="false" data-a="3">3–6</button><button aria-pressed="false" data-a="s">גילאי בית ספר</button>
+  </div>
+  <div class="fw" id="fw"></div>
+
+  <div class="note me" style="margin-top:26px">
+   <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--card)"/><path d="M20 30s-9-5.5-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-9 12-9 12z" fill="var(--apr-i)"/></svg>
+   <div><h3>זכרו</h3><p>אל תיבהלו מאמירות כמו "צריך להכין אותו לעולם שבחוץ". <strong>הכנה לחיים מתחילה במקום שבו הילד מרגיש מוגן ומובן</strong>, ומשם בונה את הביטחון לצאת לעולם.</p></div>
+  </div>
+
+  <div class="acc" style="margin-top:26px">
+   <details><summary>מה עושים כשיש חילוקי דעות בין ההורים לגבי המשך הדרך?<i>+</i></summary>
+    <div class="body"><p>טבעי שאחד מכם ירצה לפעול מיד ולהתחיל טיפולים, בעוד השני זקוק לזמן לעכל. <strong>חילוקי דעות אינם אומרים שאחד צודק והשני טועה.</strong> שניכם רוצים בטובת הילד, אך מתמודדים אחרת עם החשש.</p>
+    <div class="chips"><span>עצרו להקשיב למה שעומד מאחורי העמדה של הצד השני</span><span>אספו מידע יחד</span><span>היעזרו באיש מקצוע ניטרלי אם השיחות הופכות לוויכוחים</span></div></div></details>
+  </div>
+ </div>
+</section>
+
+<section class="band close" id="end">
+ <div class="wrap"><svg viewBox="0 0 800 240" role="img" aria-label="איור: שני הורים וילד הולכים יד ביד בשביל לעבר השמש" style="width:100%;height:auto;display:block;border-radius:26px;margin-bottom:34px">
+   <rect width="800" height="240" fill="#1f5f63"/>
+   <g class="rise"><circle cx="400" cy="150" r="110" fill="#f3c64a" opacity=".14"/><circle cx="400" cy="150" r="62" fill="url(#sun2)"/></g>
+   <path d="M0 160 Q200 120 400 150 T800 140 V240 H0Z" fill="#2f7c78"/>
+   <path d="M0 196 Q260 170 520 190 T800 186 V240 H0Z" fill="#3b9188"/>
+   <path d="M330 240 C360 215 390 200 400 170" fill="none" stroke="#fbfaf7" stroke-width="14" stroke-linecap="round" opacity=".8"/>
+   <ellipse cx="400" cy="232" rx="78" ry="7" fill="#163f43" opacity=".3"/>
+   <use href="#par" x="356" y="230" fill="#163f43"/>
+   <use href="#kid" x="400" y="230" fill="#f3c64a"/>
+   <use href="#par" x="444" y="230" fill="#f6d9c4"/>
+   <path d="M369 182 Q380 194 392 194" fill="none" stroke="#163f43" stroke-width="7" stroke-linecap="round"/>
+   <path d="M431 182 Q420 194 408 194" fill="none" stroke="#f6d9c4" stroke-width="7" stroke-linecap="round"/>
+  </svg></div>
+ <div class="wrap grid2">
+  <div>
+   <h2>הכי חשוב שתזכרו: אתם לא צריכים לעבור את הדרך הזו לבד</h2>
+   <p style="margin-top:18px;color:#cfe3df">אם הגעתם עד לכאן, אני מקווה שהמדריך עזר לכם לעשות קצת סדר בראש ובלב. טבעי שעדיין יישארו שאלות: איך נכון לפעול מול הילד שלנו? איך להבין את הצרכים שלו ביומיום? ואיך למצוא את הדרך שמתאימה דווקא למשפחה שלנו? וזה בדיוק מה שאני עושה בתהליכי הליווי למשפחות שקיבלו אבחון.</p>
+  </div>
+  <div class="offer">
+   <p style="margin:0 0 6px;font-weight:700">מפגש אישי של שעה בעלות מוזלת</p>
+   <div class="price">89 ₪</div>
+   <p style="margin-top:12px">מפגש שבו נעצור לרגע את הרעש שמסביב, נדבר על מה שמעסיק אתכם באמת, נכיר טוב יותר את הצרכים של הילד שלכם ונצא עם בהירות וכיווני פעולה פרקטיים הביתה, כמו:</p>
+   <ul><li>בחירת מסגרת מתאימה</li><li>הכנה לשיתוף של המשפחות</li><li>תיווך לאחים בבית ועוד</li></ul>
+   <p style="margin:0;font:700 19px Rubik">שלכם, נטלי ביטון</p>
+   <p style="margin:2px 0 8px;font-size:15px;color:#55676a">מדריכת הורים בגישה ההיקשרותית, מלווה ותומכת במשפחות עם ילדים על הרצף</p>
+   <div class="cta">
+    <a class="btn wa" href="https://wa.me/972508779729?text=%D7%94%D7%99%D7%99%20%D7%A0%D7%98%D7%9C%D7%99%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%9E%D7%93%D7%A8%D7%99%D7%9A%20%22%D7%A7%D7%99%D7%91%D7%9C%D7%A0%D7%95%20%D7%90%D7%91%D7%97%D7%95%D7%9F%2C%20%D7%95%D7%9E%D7%94%20%D7%A2%D7%9B%D7%A9%D7%99%D7%95%3F%22%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%A9%D7%AA%D7%97%D7%96%D7%A8%D7%99%20%D7%90%D7%9C%D7%99%D7%99%20%D7%9C%D7%A9%D7%99%D7%97%D7%AA%20%D7%94%D7%9E%D7%A9%D7%9A" target="_blank" rel="noopener">
+     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 7.8c.3-.6.6-.6.9-.6h.6c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .5-.1.6l-.6.7c-.1.2-.2.4 0 .6.6 1.1 1.6 2 2.7 2.6.2.1.5.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.3.4.5 0 .5-.2 1.4-.9 1.8-.7.4-1.6.6-3.4-.2-2.3-1-3.9-3.3-4.3-4-.4-.6-1-1.9-.3-3.2z" fill="currentColor"/></svg>
+     אשמח שתחזרי אליי לשיחת המשך</a>
+    <a class="btn tel" href="tel:0508779729"><span class="phone">050-8779729</span></a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<footer>המידע על זכויות וקצבאות נכון לשנת 2026 · מומלץ לבדוק מול כל גוף את התנאים העדכניים</footer>
+
+<script>
+{
+const FW=[
+ {n:'מעון יום שיקומי',g:['0'],age:'גילאי 0 עד 3 (באחריות משרד הרווחה, מופעל ע"י עמותות).',p:'מעטפת טיפולית מקדמת ואינטנסיבית כבר מהגיל הרך.',c:'התאמה לצרכים האישיים של הפעוט ולמרחק מהבית.'},
+ {n:'גן תקשורת',g:['3'],age:'גילאי 3 עד 6 (חינוך מיוחד, עד 9 ילדים, פועל עד 16:45 ועד 15.8).',p:'צוות מיומן, תוכנית אישית (תל"א) וטיפולים פרא־רפואיים בתוך הגן.',c:'פחות מפגש יומיומי עם ילדים מהחינוך הרגיל.'},
+ {n:'כיתת תקשורת',g:['s'],age:'גילאי בי"ס (כיתה קטנה בתוך בי"ס רגיל).',p:'סביבה קטנה ותומכת לצד הזדמנויות להשתלבות חברתית ולימודית.',c:'שונות גדולה בין בתי ספר בהיקף המענה והשילוב בפועל.'},
+ {n:'בי"ס לחינוך מיוחד',g:['s'],age:'גילאי בי"ס (מסגרת כוללנית).',p:'מעטפת אינטנסיבית המותאמת לצרכים מורכבים בתקשורת, ויסות ולמידה.',c:'פחות חשיפה יומיומית לסביבה רגילה; שונות בין מוסדות.'},
+ {n:'גן/כיתה רגילים + סל אישי',g:['0','3','s'],age:'כל הגילאים (שילוב יחידני).',p:'השתלבות טבעית עם בני הגיל ולמידה חברתית רחבה.',c:'עומס חושי וחברתי; הסיוע אינו בהכרח צמוד בכל רגע ביום.'}];
+const fw=document.getElementById('fw');
+fw.innerHTML=FW.map(f=>`<article class="fwc" data-g="${f.g.join(' ')}"><h3>${f.n}</h3><div class="age">${f.age}</div><div class="pro"><b>יתרונות מרכזיים</b>${f.p}</div><div class="con"><b>אתגרים שכדאי לבדוק</b>${f.c}</div></article>`).join('');
+document.getElementById('ages').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ for(const x of e.currentTarget.children)x.setAttribute('aria-pressed',x===b);
+ const a=b.dataset.a;for(const c of fw.children)c.hidden=!(a==='all'||c.dataset.g.split(' ').includes(a));});
+
+const tabs=[...document.querySelectorAll('#tabs [role=tab]')];
+const sel=t=>{for(const x of tabs){const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on}};
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('keydown',e=>{const d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];sel(n);n.focus()}})});
+
+const links=[...document.querySelectorAll('.nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))),prog=document.getElementById('prog');
+const onScroll=()=>{const h=document.documentElement;prog.style.transform=`scaleX(${Math.min(1,h.scrollTop/((h.scrollHeight-h.clientHeight)||1))})`;
+ let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<140)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+</body>
+</html>
